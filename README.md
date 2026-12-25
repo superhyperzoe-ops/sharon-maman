@@ -56,3 +56,7 @@ route with `Cache-Control: no-store` for debugging. If the icon still does not u
 If you want to remove query params, update `src/app/layout.tsx` to use plain
 `/favicon.ico`, `/favicon-32x32.png`, `/favicon-16x16.png`, `/apple-touch-icon.png`
 and remove `FAVICON_VERSION` from `src/lib/site.ts`.
+
+## Gestion autonome des actualités
+
+Voir [le guide d’installation et de livraison du CMS](studio/GUIDE.md). Les contenus historiques restent disponibles tant que `SANITY_ARTICLES_ENABLED` n’est pas activé dans Vercel.

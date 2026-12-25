@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Sanity Studio (separate project)
+/studio/node_modules/
+/studio/dist/
+/studio/.sanity/
+
+# Safe example files (no credentials)
+!.env.sanity.example
+!studio/.env.example
+
+/public/administration/

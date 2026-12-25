@@ -1,8 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  images: { remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**" }] },
+  async rewrites() {
+    return { beforeFiles: [], afterFiles: [], fallback: [{source: "/administration/:path*", destination: "/administration/index.html"}] };
+  },
   async headers() {
     return [
+      { source: "/administration/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       {
         source: "/favicon.ico",
         headers: [

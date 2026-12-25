@@ -1,0 +1,22 @@
+{
+  "name": "sharon-maman-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "login": "sanity login",
+    "import:articles": "sanity datasets import migrations/articles.ndjson"
+  },
+  "engines": {
+    "node": ">=22.21"
+  },
+  "dependencies": {
+    "sanity": "^7.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "styled-components": "^6.7.0"
+  }
+}
