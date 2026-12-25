@@ -47,12 +47,12 @@ const filter = '_type == "article" && defined(slug.current) && defined(title)';
 // All CMS reads run on the server. No secret is needed for an intentionally public
 // editorial dataset. A read-only token is optional for a private dataset.
 export function isCmsEnabled() {
-  return process.env.SANITY_ARTICLES_ENABLED === "true";
+  return process.env.SANITY_ARTICLES_ENABLED === "true" || (process.env.SANITY_ARTICLES_ENABLED !== "false" && process.env.VERCEL_ENV === "preview");
 }
 
 async function query<T>(groq: string, parameters: Record<string, string> = {}): Promise<T> {
-  const projectId = process.env.SANITY_PROJECT_ID;
-  const dataset = process.env.SANITY_DATASET || "production";
+  const projectId = process.env.SANITY_PROJECT_ID || "wgz2ctrz";
+  const dataset = process.env.SANITY_DATASET || (process.env.VERCEL_ENV === "preview" ? "test" : "production");
   if (!projectId || !/^[a-z0-9]+$/.test(projectId) || !/^[a-z0-9_-]+$/.test(dataset)) {
     throw new Error("Configuration Sanity incomplète : vérifiez les variables Vercel.");
   }

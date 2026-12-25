@@ -48,3 +48,5 @@ next-env.d.ts
 # Safe example files (no credentials)
 !.env.sanity.example
 !studio/.env.example
+
+/public/administration/
