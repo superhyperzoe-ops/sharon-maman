@@ -58,3 +58,16 @@ test("enabled CMS requests only published content, bypasses cache, never restore
   }
   assert.equal(requests[1].url.searchParams.get("$slug"), JSON.stringify("pacte-associes"));
 });
+
+test("latest publications are listed first; historical articles keep their original order", async () => {
+  const historical = archived.map((a) => ({...a, publishedAt: null}));
+  const newArticle = {...archived[0], _id:"new-article", slug:{current:"new-article"}, publishedAt:"2026-12-25", legacyOrder:null};
+  const api = loadArticles({VERCEL_ENV:"production"}, async (url) => {
+    assert.equal(url.pathname, "/v2025-02-19/data/query/production");
+    assert.equal(url.hostname, "wgz2ctrz.api.sanity.io");
+    return {ok:true, json:async () => ({result:[...historical,newArticle]})};
+  });
+  assert.equal((await api.getPublishedArticles())[0]._id, "new-article");
+  assert.deepEqual((await api.getPublishedArticles()).slice(1).map(a=>a._id), historical.map(a=>a._id));
+  assert.equal(loadArticles({VERCEL_ENV:"production",SANITY_ARTICLES_ENABLED:"false"}).isCmsEnabled(),false);
+});

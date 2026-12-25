@@ -8,7 +8,7 @@ Le Studio est intégré au site Vercel à l'adresse /administration. Le compte S
 - Dans la Preview, ouvrir /administration, se connecter, choisir TEST puis Import initial. Cliquer sur Importer les trois articles. L'import utilise createIfNotExists et ne réécrit aucun document existant.
 - Tester la liste et les trois URL historiques, puis publication/modification/dépublication d'un article fictif uniquement dans TEST. Contrôler la disparition du sitemap et le retour 404 après dépublication.
 - Dans le Studio Preview, choisir PRODUCTION, puis Import initial. Importer les trois textes déjà publics et vérifier la base via l'API publiée. Ne pas publier de test en production.
-- Ne fusionner la PR qu'après tests. Le site en production conserve les articles historiques tant que SANITY_ARTICLES_ENABLED n'est pas true. Une fois la base vérifiée, passer cette variable à true dans Vercel Production puis redéployer. En production, le Studio n'affiche pas l'outil d'import ni l'espace test.
+- Ne fusionner la PR qu'après les tests et après vérification des trois articles dans la base production. La fusion active automatiquement Sanity sur Vercel, sauf si SANITY_ARTICLES_ENABLED=false est défini. En production, le Studio n'affiche pas l'outil d'import ni l'espace test.
 - Pour une base privée, configurer uniquement un jeton de lecture côté serveur dans SANITY_READ_TOKEN. Ne jamais placer un jeton d'écriture dans les variables du front-end.
 - En cas d'incident, SANITY_ARTICLES_ENABLED=false puis redéployer rétablit les trois articles historiques. Les nouvelles publications ne seront alors plus affichées.
 

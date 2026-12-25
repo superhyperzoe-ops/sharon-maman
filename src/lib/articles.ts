@@ -47,7 +47,8 @@ const filter = '_type == "article" && defined(slug.current) && defined(title)';
 // All CMS reads run on the server. No secret is needed for an intentionally public
 // editorial dataset. A read-only token is optional for a private dataset.
 export function isCmsEnabled() {
-  return process.env.SANITY_ARTICLES_ENABLED === "true" || (process.env.SANITY_ARTICLES_ENABLED !== "false" && process.env.VERCEL_ENV === "preview");
+  if (process.env.SANITY_ARTICLES_ENABLED === "false") return false;
+  return process.env.SANITY_ARTICLES_ENABLED === "true" || ["preview", "production"].includes(process.env.VERCEL_ENV || "");
 }
 
 async function query<T>(groq: string, parameters: Record<string, string> = {}): Promise<T> {
@@ -80,7 +81,11 @@ export const getPublishedArticles = cache(async (): Promise<ArticleSummary[]> =>
   const result = await query<ArticleSummary[]>(
     "*[" + filter + "] | order(publishedAt desc, legacyOrder asc, _id asc) {" + baseFields + "}",
   );
-  return result.filter((article) => isValidSlug(article.slug?.current || ""));
+  return result.filter((article) => isValidSlug(article.slug?.current || "")).sort((a, b) =>
+    (b.publishedAt || "").localeCompare(a.publishedAt || "") ||
+    (a.legacyOrder ?? Number.MAX_SAFE_INTEGER) - (b.legacyOrder ?? Number.MAX_SAFE_INTEGER) ||
+    a._id.localeCompare(b._id),
+  );
 });
 
 export const getPublishedArticle = cache(async (slug: string): Promise<Article | null> => {
